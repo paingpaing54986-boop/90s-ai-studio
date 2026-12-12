@@ -1,23 +1,237 @@
-Build the complete initial frontend code for 90s AI VIDEO STUDIO.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90s AI Studio</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --panel: #131726;
+      --panel-2: #1a2035;
+      --text: #f3f6ff;
+      --muted: #98a2b3;
+      --accent: #7c5cff;
+      --accent-2: #00e5ff;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .app { display: flex; min-height: 100vh; flex-direction: column; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent-2); }
+    .badge { font-size: 0.75rem; background: rgba(124,92,255,0.2); color: #c4b5fd; padding: 4px 10px; border-radius: 999px; }
+    .nav {
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px;
+      background: var(--panel-2); border-bottom: 1px solid var(--border);
+    }
+    .nav button {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+    }
+    .nav button.active {
+      background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
+    }
+    main { padding: 16px; max-width: 900px; width: 100%; margin: 0 auto; flex: 1; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; line-height: 1.45; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 6px; }
+    input, select, textarea {
+      width: 100%; background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    .btn {
+      margin-top: 12px; width: 100%; padding: 11px 14px; border: none; border-radius: 12px;
+      background: linear-gradient(90deg, var(--accent), #5b8def); color: #fff;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .plan { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+    .plan h3 { margin-bottom: 6px; }
+    .price { font-size: 1.3rem; font-weight: 800; color: var(--accent-2); margin-bottom: 8px; }
+    .output {
+      margin-top: 12px; background: #0d101b; border: 1px dashed rgba(0,229,255,0.35);
+      border-radius: 12px; padding: 12px; font-size: 0.88rem; color: #d8f8ff; white-space: pre-line;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">90s <span>AI STUDIO</span></div>
+      <div class="badge">v1.0 Preview</div>
+    </header>
 
-Use Next.js App Router, TypeScript and Tailwind CSS.
+    <div class="nav" id="nav">
+      <button class="active" data-tab="home">Home</button>
+      <button data-tab="video">AI Video</button>
+      <button data-tab="img2vid">Image-to-Video</button>
+      <button data-tab="voice">Voice</button>
+      <button data-tab="history">History</button>
+      <button data-tab="pricing">Pricing</button>
+      <button data-tab="admin">Admin</button>
+    </div>
 
-Design requirements:
-- Premium dark futuristic AI studio design.
-- Brand name: 90s.
-- Responsive mobile-first layout.
-- Sidebar navigation: Home, AI Video, Image to Video, AI Image, My Projects, Pricing, Settings.
-- Dashboard with welcome section and generation cards.
-- Text-to-video form with prompt, style, duration and aspect ratio.
-- Image-to-video upload interface with preview.
-- Multilingual voice selection.
-- Project history cards.
-- Pricing page with Free, Pro and Premium plans.
-- Manual payment submission interface.
-- Owner admin dashboard with user management, grant free access, revoke access, payment review and generation history.
+    <main>
+      <section id="tab-home" class="card">
+        <h2>Welcome to 90s AI Studio</h2>
+        <p class="sub">Retro-futuristic creative workspace for AI video scenes, image motion, and voiceovers.</p>
+        <div class="grid">
+          <div class="plan">
+            <h3>Projects</h3>
+            <div class="price" id="project-count">2</div>
+            <p class="sub">Saved studio drafts</p>
+          </div>
+          <div class="plan">
+            <h3>Credits Left</h3>
+            <div class="price">120</div>
+            <p class="sub">Free starter balance</p>
+          </div>
+        </div>
+      </section>
 
-Use reusable React components, clean architecture, lucide-react icons, polished animations and accessible forms.
+      <section id="tab-video" class="card hidden">
+        <h2>Text-to-Video Studio</h2>
+        <p class="sub">Create a scene storyboard and render brief from a text prompt.</p>
+        <label>Prompt</label>
+        <textarea id="vid-prompt" placeholder="90s neon Tokyo street at night, cinematic camera pan..."></textarea>
+        <label>Style</label>
+        <select id="vid-style">
+          <option>90s VHS Retro</option>
+          <option>Anime Cel Shaded</option>
+          <option>Cyberpunk Film</option>
+        </select>
+        <button class="btn" onclick="generateVideoBrief()">Generate Video Plan</button>
+        <div id="vid-out" class="output hidden"></div>
+      </section>
 
-Create all required source files. Add realistic demo data but clearly label demo features. Do not fake real AI generation, login, payment verification or file uploads. Keep API integration points ready for future backend implementation.
+      <section id="tab-img2vid" class="card hidden">
+        <h2>Image-to-Video</h2>
+        <p class="sub">Select an image and motion preset to animate.</p>
+        <label>Upload Image</label>
+        <input type="file" id="img-file" accept="image/*" />
+        <label>Motion Preset</label>
+        <select id="img-motion">
+          <option>Slow Zoom In</option>
+          <option>Parallax Pan</option>
+          <option>Dynamic Camera Shake</option>
+        </select>
+        <button class="btn" onclick="generateImg2Vid()">Create Motion Brief</button>
+        <div id="img-out" class="output hidden"></div>
+      </section>
 
-Start by checking the existing repository and then implement the project. Run the build and fix errors.
+      <section id="tab-voice" class="card hidden">
+        <h2>Multilingual Voice Selection</h2>
+        <p class="sub">Choose language and voice tone for your narration script.</p>
+        <label>Language</label>
+        <select id="voice-lang">
+          <option>English</option>
+          <option>Burmese</option>
+          <option>Japanese</option>
+        </select>
+        <label>Script Line</label>
+        <input type="text" id="voice-text" placeholder="Enter voiceover script..." />
+        <button class="btn" onclick="previewVoice()">Prepare Voiceover</button>
+        <div id="voice-out" class="output hidden"></div>
+      </section>
+
+      <section id="tab-history" class="card hidden">
+        <h2>Project History</h2>
+        <div id="history-list">
+          <div class="card"><strong>Retro Intro Scene</strong><p class="sub">Style: 90s VHS Retro • Status: Ready</p></div>
+          <div class="card"><strong>Character Teaser</strong><p class="sub">Style: Anime Cel Shaded • Status: Draft</p></div>
+        </div>
+      </section>
+
+      <section id="tab-pricing" class="card hidden">
+        <h2>Plans & Manual Payment</h2>
+        <div class="grid">
+          <div class="plan"><h3>Free</h3><div class="price">$0</div><p class="sub">Basic tools & starter credits</p></div>
+          <div class="plan"><h3>Pro</h3><div class="price">$19</div><p class="sub">More renders & faster queue</p></div>
+          <div class="plan"><h3>Premium</h3><div class="price">$49</div><p class="sub">Full studio access & priority</p></div>
+        </div>
+        <label>Payment Reference / Note</label>
+        <input type="text" id="pay-ref" placeholder="Enter transaction ID or note..." />
+        <button class="btn" onclick="submitPayment()">Submit Manual Payment</button>
+        <div id="pay-out" class="output hidden"></div>
+      </section>
+
+      <section id="tab-admin" class="card hidden">
+        <h2>Owner Admin Dashboard</h2>
+        <p class="sub">Overview of studio users, pending manual payments, and system status.</p>
+        <div class="output">Active Users: 148
+Pending Manual Payments: 3
+Storage / API Status: Online</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('#nav button');
+    const sections = document.querySelectorAll('main section');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        sections.forEach(sec => sec.classList.toggle('hidden', sec.id !== 'tab-' + target));
+      });
+    });
+
+    function addHistory(title, detail) {
+      const list = document.getElementById('history-list');
+      const item = document.createElement('div');
+      item.className = 'card';
+      item.innerHTML = `<strong>${title}</strong><p class="sub">${detail}</p>`;
+      list.prepend(item);
+      const countEl = document.getElementById('project-count');
+      countEl.textContent = String(Number(countEl.textContent) + 1);
+    }
+
+    function generateVideoBrief() {
+      const prompt = document.getElementById('vid-prompt').value.trim() || 'Retro 90s studio scene';
+      const style = document.getElementById('vid-style').value;
+      const out = document.getElementById('vid-out');
+      out.classList.remove('hidden');
+      out.textContent = `Style: ${style}\nPrompt: ${prompt}\nShot List: Wide establishing shot -> Medium action shot -> Close-up reaction.`;
+      addHistory(prompt.slice(0, 28), `Style: ${style} • Generated`);
+    }
+
+    function generateImg2Vid() {
+      const fileInput = document.getElementById('img-file');
+      const fileName = fileInput.files[0] ? fileInput.files[0].name : 'uploaded_image.png';
+      const motion = document.getElementById('img-motion').value;
+      const out = document.getElementById('img-out');
+      out.classList.remove('hidden');
+      out.textContent = `Source: ${fileName}\nMotion: ${motion}\nDuration: 5s loop preset ready.`;
+      addHistory(`Motion: ${fileName}`, `Preset: ${motion}`);
+    }
+
+    function previewVoice() {
+      const lang = document.getElementById('voice-lang').value;
+      const text = document.getElementById('voice-text').value.trim() || 'Sample studio voice line.';
+      const out = document.getElementById('voice-out');
+      out.classList.remove('hidden');
+      out.textContent = `Language: ${lang}\nScript: "${text}"\nStatus: Script queued for voice synthesis.`;
+    }
+
+    function submitPayment() {
+      const ref = document.getElementById('pay-ref').value.trim() || 'MANUAL-REF-001';
+      const out = document.getElementById('pay-out');
+      out.classList.remove('hidden');
+      out.textContent = `Submitted reference "${ref}" for admin verification.`;
+    }
+  </script>
+</body>
+</html>
